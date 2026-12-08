@@ -1,0 +1,46 @@
+Given an integer n, find the largest digit present in it.
+
+Example 1
+Input: n = 58241
+
+Output: 8
+
+Explanation: The digits are 5, 8, 2, 4, 1, and the largest among them is 8.
+
+Example 2
+Input: n = 70039
+
+Output: 9
+
+Explanation: The digits are 7, 0, 0, 3, 9, and the largest among them is 9.
+
+
+class Solution {
+   
+    public int findLargestDigit(long n) {
+        // Convert negative number to positive
+        n = Math.abs(n);
+
+        // Handle the case when the number is 0
+        if (n == 0) {
+            return 0;
+        }
+
+        int largest = 0;
+
+        // Process digits one by one
+        while (n > 0) {
+            int digit = (int)(n % 10);
+
+            // Update the answer when a larger digit is found
+            if (digit > largest) {
+                largest = digit;
+            }
+
+            // Remove the last digit
+            n /= 10;
+        }
+
+        return largest;
+    }
+}
